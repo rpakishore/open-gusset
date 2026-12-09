@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this model or its data, please cite it as below."
+title: "open-gusset: an open FE model of steel gusset plates in compression"
+type: software
+authors:
+  - family-names: Kishore
+    given-names: Arun
+repository-code: "https://github.com/rpakishore/open-gusset"
+license: MIT
+version: 0.1.0
+keywords:
+  - gusset plate
+  - buckling
+  - finite element
+  - CalculiX
+  - steel connections
+references:
+  - type: report
+    title: "Experimental Investigation of the Compressive Behavior of Gusset Plate Connections"
+    authors:
+      - family-names: Yam
+        given-names: M.C.H.
+      - family-names: Cheng
+        given-names: J.J.R.
+    institution:
+      name: "University of Alberta"
+    number: "Structural Engineering Report No. 194"
+    year: 1993
