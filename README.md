@@ -49,10 +49,10 @@ The five tests are from Yam and Cheng, Structural Engineering Report 194 (SER 19
 
 ## Quickstart
 
-You need Linux (or WSL), [uv](https://docs.astral.sh/uv/) and CalculiX 2.21, which Ubuntu 24.04 and later ship as `calculix-ccx`. Its executable is `ccx`. Gmsh installs with the Python packages.
+You need Linux (or WSL), [uv](https://docs.astral.sh/uv/) and CalculiX 2.21, which Ubuntu 24.04 and later ship as `calculix-ccx`. Its executable is `ccx`. Gmsh installs with the Python packages, but on Linux without a desktop its Python wheel also needs the system GL and X libraries `libglu1-mesa`, `libxcursor1`, `libxft2` and `libxinerama1`.
 
 ```bash
-sudo apt install calculix-ccx                          # no root? see docs/calculix-notes.md
+sudo apt install calculix-ccx libglu1-mesa libxcursor1 libxft2 libxinerama1   # no root? see docs/calculix-notes.md
 git clone https://github.com/rpakishore/open-gusset && cd open-gusset && uv sync
 uv run python -m open_gusset.specimens GP1 --coarse    # about 2 minutes on one core
 ```
@@ -63,7 +63,7 @@ uv run python -m open_gusset.specimens GP1 --coarse    # about 2 minutes on one 
 GP1: FE Pu 1888 kN vs test 1956 (-3.5%), Pcr 11546, S16/Thornton 1157 (pub 1142), ...
 ```
 
-Pcr is the elastic buckling load in kN, and "pub" is the hand-method value published in SER 194. Run the tests with `uv run pytest`; tests that need `ccx` skip when it is not installed.
+Pcr is the elastic buckling load in kN, and "pub" is the hand-method value published in SER 194. Run the tests with `uv run pytest`; tests that need `ccx` skip when it is not installed, and tests that need Gmsh skip when `import gmsh` fails.
 
 ## Docs
 
