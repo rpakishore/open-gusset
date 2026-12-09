@@ -50,4 +50,4 @@ for d in libglu1*.deb libxcursor1*.deb libxft2*.deb libxinerama1*.deb; do dpkg-d
 export LD_LIBRARY_PATH="$PWD/root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
 
-If `import gmsh` still fails, the error names the next missing library (for example `libOpenGL.so.0` from `libopengl0`); download its package the same way.
+The export lasts for the current shell only; add it to your shell profile with the full path to keep it. `apt-get download` does not fetch dependencies, so if `import gmsh` still fails, the error names the next missing library (for example `libOpenGL.so.0` from `libopengl0`). Download its package the same way and repeat until the import works. The paths above are for x86_64.
