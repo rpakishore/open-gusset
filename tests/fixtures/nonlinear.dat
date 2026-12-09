@@ -1,0 +1,300 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.2000000E-01
+
+         3 -1.414214E-02 -1.414214E-02  8.440961E-03
+
+ total force (fx,fy,fz) for set NPATCH and time  0.2000000E-01
+
+       -1.167382E+05 -1.166944E+05  1.498554E-05
+
+                                INCREMENT     2
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.4000000E-01
+
+         3 -2.828427E-02 -2.828427E-02  1.701439E-02
+
+ total force (fx,fy,fz) for set NPATCH and time  0.4000000E-01
+
+       -2.334980E+05 -2.334104E+05  1.699618E-11
+
+                                INCREMENT     3
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.7000000E-01
+
+         3 -4.949747E-02 -4.949747E-02  3.079226E-02
+
+ total force (fx,fy,fz) for set NPATCH and time  0.7000000E-01
+
+       -4.048819E+05 -4.050341E+05 -5.829975E-02
+
+                                INCREMENT     4
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.1100000E+00
+
+         3 -7.778175E-02 -7.778175E-02  5.299733E-02
+
+ total force (fx,fy,fz) for set NPATCH and time  0.1100000E+00
+
+       -5.976515E+05 -5.980607E+05 -9.778574E-02
+
+                                INCREMENT     5
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.1500000E+00
+
+         3 -1.060660E-01 -1.060660E-01  8.209363E-02
+
+ total force (fx,fy,fz) for set NPATCH and time  0.1500000E+00
+
+       -7.235564E+05 -7.227734E+05 -5.765425E-04
+
+                                INCREMENT     6
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.1900000E+00
+
+         3 -1.343503E-01 -1.343503E-01  1.126723E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.1900000E+00
+
+       -7.869489E+05 -7.846869E+05 -2.270712E-03
+
+                                INCREMENT     7
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.2300000E+00
+
+         3 -1.626346E-01 -1.626346E-01  1.379536E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.2300000E+00
+
+       -8.235189E+05 -8.196548E+05  4.299828E-03
+
+                                INCREMENT     8
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.2700000E+00
+
+         3 -1.909188E-01 -1.909188E-01  1.615715E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.2700000E+00
+
+       -8.429287E+05 -8.379508E+05  1.865771E-02
+
+                                INCREMENT     9
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.3100000E+00
+
+         3 -2.192031E-01 -2.192031E-01  1.814685E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.3100000E+00
+
+       -8.483137E+05 -8.424915E+05  6.537089E-02
+
+                                INCREMENT    10
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.3500000E+00
+
+         3 -2.474874E-01 -2.474874E-01  1.999517E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.3500000E+00
+
+       -8.520965E+05 -8.451475E+05  2.430027E-03
+
+                                INCREMENT    11
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.3900000E+00
+
+         3 -2.757716E-01 -2.757716E-01  2.177302E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.3900000E+00
+
+       -8.551306E+05 -8.471460E+05 -2.961945E-02
+
+                                INCREMENT    12
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.4300000E+00
+
+         3 -3.040559E-01 -3.040559E-01  2.351785E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.4300000E+00
+
+       -8.576287E+05 -8.487376E+05 -3.570249E-03
+
+                                INCREMENT    13
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.4700000E+00
+
+         3 -3.323402E-01 -3.323402E-01  2.523442E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.4700000E+00
+
+       -8.597919E+05 -8.500948E+05 -2.018855E-03
+
+                                INCREMENT    14
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.5100000E+00
+
+         3 -3.606245E-01 -3.606245E-01  2.692608E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.5100000E+00
+
+       -8.616902E+05 -8.513081E+05 -1.660322E-03
+
+                                INCREMENT    15
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.5500000E+00
+
+         3 -3.889087E-01 -3.889087E-01  2.860090E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.5500000E+00
+
+       -8.633878E+05 -8.523937E+05 -1.299423E-03
+
+                                INCREMENT    16
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.5900000E+00
+
+         3 -4.171930E-01 -4.171930E-01  3.027110E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.5900000E+00
+
+       -8.649269E+05 -8.533810E+05 -2.090096E-03
+
+                                INCREMENT    17
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.6300000E+00
+
+         3 -4.454773E-01 -4.454773E-01  3.194445E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.6300000E+00
+
+       -8.663316E+05 -8.543131E+05 -1.264603E-03
+
+                                INCREMENT    18
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.6700000E+00
+
+         3 -4.737615E-01 -4.737615E-01  3.362344E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.6700000E+00
+
+       -8.676208E+05 -8.551970E+05 -2.107981E-03
+
+                                INCREMENT    19
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.7100000E+00
+
+         3 -5.020458E-01 -5.020458E-01  3.531397E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.7100000E+00
+
+       -8.688257E+05 -8.560276E+05 -1.274427E-03
+
+                                INCREMENT    20
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.7500000E+00
+
+         3 -5.303301E-01 -5.303301E-01  3.701896E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.7500000E+00
+
+       -8.699390E+05 -8.568208E+05 -1.150902E-03
+
+                                INCREMENT    21
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.7900000E+00
+
+         3 -5.586144E-01 -5.586144E-01  3.873769E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.7900000E+00
+
+       -8.709665E+05 -8.575779E+05 -1.221982E-03
+
+                                INCREMENT    22
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.8300000E+00
+
+         3 -5.868986E-01 -5.868986E-01  4.047329E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.8300000E+00
+
+       -8.719158E+05 -8.583000E+05  8.740063E-05
+
+                                INCREMENT    23
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.8700000E+00
+
+         3 -6.151829E-01 -6.151829E-01  4.222062E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.8700000E+00
+
+       -8.727762E+05 -8.589900E+05 -2.264022E-03
+
+                                INCREMENT    24
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.9100000E+00
+
+         3 -6.434672E-01 -6.434672E-01  4.398903E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.9100000E+00
+
+       -8.735871E+05 -8.596379E+05 -5.829185E-04
+
+                                INCREMENT    25
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.9500000E+00
+
+         3 -6.717514E-01 -6.717514E-01  4.577768E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.9500000E+00
+
+       -8.743372E+05 -8.602596E+05 -5.960186E-04
+
+                                INCREMENT    26
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.9900000E+00
+
+         3 -7.000357E-01 -7.000357E-01  4.759075E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.9900000E+00
+
+       -8.750432E+05 -8.608418E+05 -4.095566E-04
+
+                                INCREMENT    27
+
+
+ displacements (vx,vy,vz) for set NMASTER and time  0.1000000E+01
+
+         3 -7.071068E-01 -7.071068E-01  4.804575E-01
+
+ total force (fx,fy,fz) for set NPATCH and time  0.1000000E+01
+
+       -8.752123E+05 -8.609852E+05 -6.215854E-02
