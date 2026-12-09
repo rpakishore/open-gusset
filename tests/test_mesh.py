@@ -15,6 +15,8 @@ from open_gusset.specimens import build
 
 DATA = Path(__file__).parents[1] / "data"
 
+pytestmark = pytest.mark.usefixtures("need_gmsh")
+
 
 def test_mesh_is_deterministic():
     gp = build("GP1", mesh=16.0)

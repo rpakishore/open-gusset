@@ -5,8 +5,6 @@ CalculiX 2.21. buckle.dat is cut after the mode 1 block; the parser reads no fur
 """
 
 import itertools
-import os
-import shutil
 from pathlib import Path
 
 import pytest
@@ -14,7 +12,6 @@ import pytest
 from open_gusset import model
 
 FIX = Path(__file__).parent / "fixtures"
-CCX = os.environ.get("CCX", "ccx")
 
 
 def tiny() -> model.Gusset:
@@ -36,18 +33,20 @@ def test_parse_curve():
     assert all(b[0] > a[0] for a, b in itertools.pairwise(curve))
 
 
+@pytest.mark.usefixtures("need_gmsh")
 def test_fixture_mesh_matches():
     tags, *_ = model.mesh(tiny())
     assert len(tags) == 553
 
 
-@pytest.mark.skipif(shutil.which(CCX) is None, reason="CalculiX (ccx) not installed")
+@pytest.mark.usefixtures("need_gmsh", "need_ccx")
 def test_elastic_buckling_reproduces_fixture():
     r = model.analyse(tiny())
     assert r["buck_ok"]
     assert r["Pcr_kN"] == pytest.approx(19076.0, rel=1e-4)
 
 
+@pytest.mark.usefixtures("need_gmsh")
 def test_inputs_match_original_code(tmp_path):
     # SHA-256 of the CalculiX inputs the original research code wrote for this plate.
     import hashlib

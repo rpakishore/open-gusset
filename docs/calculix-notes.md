@@ -40,3 +40,14 @@ export CCX="$PWD/ccx"
 ```
 
 ccx also needs `libarpack2t64`, BLAS, LAPACK and `libgfortran5`. Run `ldd root/usr/bin/ccx` and download any library it reports as "not found" the same way.
+
+Gmsh's Python wheel needs the system libraries `libglu1-mesa`, `libxcursor1`, `libxft2` and `libxinerama1` on Linux without a desktop. Without them, `import gmsh` fails with an OSError such as "libGLU.so.1: cannot open shared object file". With root, install them with apt. Without root, download them into the same folder and put their library folder on `LD_LIBRARY_PATH` before you run Python:
+
+```bash
+cd ~/.local/opt/calculix
+apt-get download libglu1-mesa libxcursor1 libxft2 libxinerama1
+for d in libglu1*.deb libxcursor1*.deb libxft2*.deb libxinerama1*.deb; do dpkg-deb -x "$d" root; done
+export LD_LIBRARY_PATH="$PWD/root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+```
+
+If `import gmsh` still fails, the error names the next missing library (for example `libOpenGL.so.0` from `libopengl0`); download its package the same way.
