@@ -1,6 +1,6 @@
 # open-gusset
 
-[![CI](https://github.com/rpakishore/open-gusset/actions/workflows/ci.yml/badge.svg)](https://github.com/rpakishore/open-gusset/actions/workflows/ci.yml)
+[![CI](https://github.com/rpakishore/open-gusset/actions/workflows/ci.yml/badge.svg)](https://github.com/rpakishore/open-gusset/actions/workflows/ci.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25019868.svg)](https://doi.org/10.5281/zenodo.25019868)
 
 An open finite element (FE) model of steel gusset plates in compression, checked against physical tests.
 
@@ -100,4 +100,4 @@ Pcr is the elastic buckling load in kN, and "pub" is the hand-method value publi
 
 Code: [MIT](LICENSE). Data in `data/`: [CC BY 4.0](data/LICENSE).
 
-To cite this work, use [CITATION.cff](CITATION.cff), and cite the tests: Yam, M.C.H. and Cheng, J.J.R. (1993), *Experimental Investigation of the Compressive Behavior of Gusset Plate Connections*, Structural Engineering Report No. 194, University of Alberta.
+To cite this work, use [CITATION.cff](CITATION.cff) or the DOI [10.5281/zenodo.25019868](https://doi.org/10.5281/zenodo.25019868), which always points at the latest version. Also cite the tests: Yam, M.C.H. and Cheng, J.J.R. (1993), *Experimental Investigation of the Compressive Behavior of Gusset Plate Connections*, Structural Engineering Report No. 194, University of Alberta.
