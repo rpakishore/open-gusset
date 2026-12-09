@@ -13,6 +13,7 @@ jobs:
   test:
     # Ubuntu 24.04 apt ships calculix-ccx 2.21, the version the committed results were made with.
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install CalculiX and the system libraries Gmsh needs
