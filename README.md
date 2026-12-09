@@ -1,5 +1,7 @@
 # open-gusset
 
+[![CI](https://github.com/rpakishore/open-gusset/actions/workflows/ci.yml/badge.svg)](https://github.com/rpakishore/open-gusset/actions/workflows/ci.yml)
+
 An open finite element (FE) model of steel gusset plates in compression, checked against physical tests.
 
 <picture>
