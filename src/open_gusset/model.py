@@ -56,6 +56,7 @@ class Gusset:
     patch_n: float  # rigid patch half width
     frame: str = "clamped"  # frame edges: clamped | pinned
     brace: str = "sway"  # brace end: sway (free out of plane) | nonsway
+    brace_rot: str = "fixed"  # brace end rotation out of plane: fixed | free (a pinned brace end, sensitivity only)
     fy: float = 350.0
     e: float = E_STEEL
     mesh: float = 20.0  # target element size
@@ -270,6 +271,8 @@ def write_inp(
     layers: int = 4,
     inc: int = 300,
 ) -> dict:
+    if gp.brace_rot not in ("fixed", "free"):
+        raise ValueError(f"brace_rot must be 'fixed' or 'free', not {gp.brace_rot!r}")
     tags, xyz, conn, patch, frame = mesh(gp)
     if imperfection is not None:
         pos = {int(t): i for i, t in enumerate(tags)}
@@ -280,6 +283,10 @@ def write_inp(
     ref = int(tags.max()) + 1
     rot = ref + 1
     c = gp.at((gp.patch_s[0] + gp.patch_s[1]) / 2, 0.0)
+    if gp.brace_rot == "free":
+        # A pinned brace end hinges where the brace meets the gusset: the chamfer end of the
+        # footprint (SER 207 Fig. 2.2 puts the rotational restraint there).
+        c = gp.at(gp.patch_s[1], 0.0)
     u = gp.u
     v = gp.v
     out = ["*HEADING", f"gusset {gp.name} {kind}", "*NODE, NSET=NALL"]
@@ -294,6 +301,11 @@ def write_inp(
     out += ["*ELEMENT, TYPE=S8R, ELSET=EPLATE"]
     out += [f"{i + 1}, " + ", ".join(str(int(k)) for k in row) for i, row in enumerate(conn)]
     master = int(patch[0])
+    if gp.brace_rot == "free":
+        # The master carries the hinge of a held brace end: a node at the chamfer end.
+        s_all = (xyz[[{int(t): i for i, t in enumerate(tags)}[int(n)] for n in patch], :2] - np.asarray(gp.wp)) @ gp.u
+        if s_all[0] < s_all.max() - 1e-6:
+            master = int(patch[int(np.argmax(s_all))])
     out += [
         "*NSET, NSET=NPATCH",
         *_chunks(patch),
@@ -320,15 +332,39 @@ def write_inp(
     if kind == "elastic":
         out += [f"*RIGID BODY,NSET=NPATCH,REF NODE={ref},ROT NODE={rot}"]
         out += ["*TRANSFORM, NSET=NREF, TYPE=R", f"{u[0]:.9f}, {u[1]:.9f}, 0.0, {v[0]:.9f}, {v[1]:.9f}, 0.0"]
-        out += ["*BOUNDARY", f"{ref}, 2, 2", f"{rot}, 1, 3"]
+        if gp.brace_rot == "free":
+            # Rotation node in the same local axes; free rotation about local 2 (in plane,
+            # across the brace axis): the footprint can tilt out of plane like a hinge.
+            out += ["*TRANSFORM, NSET=NROT, TYPE=R", f"{u[0]:.9f}, {u[1]:.9f}, 0.0, {v[0]:.9f}, {v[1]:.9f}, 0.0"]
+            out += ["*BOUNDARY", f"{ref}, 2, 2", f"{rot}, 1, 1", f"{rot}, 3, 3"]
+        else:
+            out += ["*BOUNDARY", f"{ref}, 2, 2", f"{rot}, 1, 3"]
         if gp.brace == "nonsway":
             out += [f"{ref}, 3, 3"]
         out += ["*STEP", "*BUCKLE", "3", "*CLOAD", f"{ref}, 1, -1000.0", "*NODE PRINT, NSET=NALL", "U", "*END STEP"]
     elif kind == "nonlinear":
         eq = ["*EQUATION"]
-        for nid in patch[1:]:
-            for d in (1, 2, 3):
+        pos = {int(t): i for i, t in enumerate(tags)}
+        s_of = {int(n): float((xyz[pos[int(n)], :2] - np.asarray(gp.wp)) @ u) for n in patch}
+        # Free tilt: a second footprint node B, as far along the axis from the master as possible,
+        # keeps its own out-of-plane displacement, and every other node follows the line through
+        # the master and B: w_i = (1 - lam) w_m + lam w_B. That lets the footprint rotate out of
+        # plane about the in-plane axis across the brace, and nothing else.
+        others = [int(n) for n in patch if int(n) != master]
+        tilt = max(others, key=lambda n: abs(s_of[n] - s_of[master])) if gp.brace_rot == "free" else None
+        for nid in others:
+            for d in (1, 2):
                 eq += ["2", f"{int(nid)}, {d}, 1.0, {master}, {d}, -1.0"]
+            if tilt is None:
+                eq += ["2", f"{int(nid)}, 3, 1.0, {master}, 3, -1.0"]
+            elif nid != tilt:
+                lam = (s_of[int(nid)] - s_of[master]) / (s_of[int(tilt)] - s_of[master])
+                if abs(lam) < 1e-9:
+                    eq += ["2", f"{int(nid)}, 3, 1.0, {master}, 3, -1.0"]
+                elif abs(lam - 1) < 1e-9:
+                    eq += ["2", f"{int(nid)}, 3, 1.0, {int(tilt)}, 3, -1.0"]
+                else:
+                    eq += ["3", f"{int(nid)}, 3, 1.0, {master}, 3, {lam - 1:.9f}, {int(tilt)}, 3, {-lam:.9f}"]
         out += eq
         if gp.brace == "nonsway":
             out += ["*BOUNDARY", f"{master}, 3, 3"]

@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from open_gusset.hand import hand_method
-from open_gusset.specimens import SPEC, build
+from open_gusset.specimens import ORIGINAL, SPEC, build
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -74,7 +74,7 @@ def specimen_runs() -> dict[tuple[str, str], dict]:
     return out
 
 
-NAMES = list(SPEC)
+NAMES = list(ORIGINAL)
 
 
 def style(ax, c: dict) -> None:
@@ -116,3 +116,46 @@ def both(draw, name: str) -> None:
     """Call draw(c) -> fig for each theme and save it."""
     for theme, c in THEMES.items():
         save(draw(c), name, theme)
+
+
+# ---------------------------------------------------------------- validation version 2
+
+V2_FILE = "specimens/validation-v2.jsonl"
+
+
+def all_runs() -> dict[tuple[str, str], dict]:
+    """Every specimen run keyed by (name, axis): the five version 1 runs plus the version 2 runs."""
+    out = dict(specimen_runs())
+    for r in rows(V2_FILE):
+        key = (r["name"], r["axis"])
+        assert key not in out, key
+        out[key] = r
+    return out
+
+
+def regimes(name: str) -> dict[str, str]:
+    """The protocol's scoring groups for one test (docs/validation-protocol.md)."""
+    sp = SPEC[name]
+    return {
+        "Brace end": "sway" if sp.brace == "sway" else "held out of plane",
+        "Brace angle": "30 deg" if sp.outline == "AP" else "45 deg",
+        "Thickness": "thin" if sp.t <= 6.7 else "thick",
+        "Series": {"HC": "Hu"}.get(sp.series, sp.series if sp.series != "MP" else "MP3B"),
+        "Specimen history": "second test" if "second test" in sp.note else "first test",
+    }
+
+
+def stats(ratios) -> dict:
+    """Mean of predicted / test, its COV, mean absolute error, counts within 10% and 15%."""
+    import numpy as np
+
+    x = np.asarray(ratios, dtype=float)
+    e = np.abs(x - 1)
+    return {
+        "n": len(x),
+        "mean": float(x.mean()),
+        "cov": float(x.std(ddof=1) / x.mean()) if len(x) > 1 else float("nan"),
+        "mae_pct": float(100 * e.mean()),
+        "within10": int(np.sum(e <= 0.10 + 1e-12)),
+        "within15": int(np.sum(e <= 0.15 + 1e-12)),
+    }

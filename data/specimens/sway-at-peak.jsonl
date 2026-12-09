@@ -1,0 +1,6 @@
+{"name": "C1-Free", "Pu_kN": 1134.349254371512, "test_kN": 441.7, "sway_at_peak_mm": 8.189024, "sway_at_test_load_mm": 0.8899458}
+{"name": "C2-Free", "Pu_kN": 173.6994160823877, "test_kN": 122.4, "sway_at_peak_mm": 6.433175, "sway_at_test_load_mm": 3.057273}
+{"name": "C3-Free", "Pu_kN": 738.023610980367, "test_kN": 380.1, "sway_at_peak_mm": 21.08021, "sway_at_test_load_mm": 7.231958}
+{"name": "C4-Free", "Pu_kN": 109.69119101056587, "test_kN": 89.6, "sway_at_peak_mm": 13.5522, "sway_at_test_load_mm": 8.377424}
+{"name": "GP3", "Pu_kN": 733.7126637781852, "test_kN": 742.0, "sway_at_peak_mm": 2.690667, "sway_at_test_load_mm": null}
+{"name": "SP2", "Pu_kN": 1049.4979255533667, "test_kN": 1010.0, "sway_at_peak_mm": 13.35788, "sway_at_test_load_mm": 9.542498}

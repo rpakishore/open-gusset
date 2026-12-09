@@ -32,17 +32,17 @@ Code: [`src/open_gusset/model.py`](../src/open_gusset/model.py). Units are N, mm
 |---|---|
 | Frame edges | The column face (x = 0) and beam face (y = 0). Clamped or pinned. |
 | Free edges | The rest of the outline, with no stiffeners. |
-| Brace axis | A line through the work point at angle theta from the beam. The brace load acts along it. |
+| Brace axis | A line through the work point at angle theta from the beam. The brace load acts along it. For the test specimens it runs through the chamfer midpoint; for the synthetic plates, through the plate corner. |
 | Rigid footprint | The area under the splice: the bolt group plus its edge distances. It moves as one piece. |
-| Brace end | The footprint moves along the axis and is held across it in plane. Out of plane it is free to translate (sway) but cannot rotate. |
+| Brace end | The footprint moves along the axis and is held across it in plane. Out of plane it cannot rotate, and it is either free to translate (sway) or held (nonsway). |
 
-The brace end copies the Alberta tests "without restraint" (SER 194, pp. 24-25). In those tests the frame moved out of plane while tension rods held the brace in line, and the brace was assumed to give the plate full rotational restraint.
+Sway copies the Alberta tests "without restraint" (SER 194, pp. 24-25), where the frame moved out of plane while tension rods held the brace in line. Nonsway copies the tests "with restraint". In both, the brace was assumed to give the plate full rotational restraint, and the [validation](validation.md) shows where that assumption breaks.
 
 ## The mesh
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/mesh-dark.png">
-  <img alt="GP1 mesh: 964 quadratic shell elements, footprint shaded blue, frame edge nodes in orange" src="media/mesh.png" width="560">
+  <img alt="GP1 mesh: 906 quadratic shell elements, footprint shaded blue, frame edge nodes in orange" src="media/mesh.png" width="560">
 </picture>
 
 - Elements are S8R, CalculiX's 8-node quadratic shell with reduced integration.
