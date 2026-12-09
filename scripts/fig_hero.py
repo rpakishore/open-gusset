@@ -83,7 +83,7 @@ def render(theme: str) -> None:
     fig.text(
         0.02,
         0.95,
-        f"GP1: {SPEC['GP1'][1]} mm plate in compression",
+        f"GP1: {SPEC['GP1'].t} mm plate in compression",
         fontsize=14,
         fontweight="bold",
         color=c["text"],

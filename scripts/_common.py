@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from open_gusset.hand import hand_method
-from open_gusset.specimens import SPEC, build
+from open_gusset.specimens import ORIGINAL, SPEC, build  # noqa: F401 - SPEC is re-exported to the figure scripts
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -74,7 +74,7 @@ def specimen_runs() -> dict[tuple[str, str], dict]:
     return out
 
 
-NAMES = list(SPEC)
+NAMES = list(ORIGINAL)
 
 
 def style(ax, c: dict) -> None:

@@ -21,8 +21,8 @@ print("|---|---|---|---|---|---|---|")
 for n in NAMES:
     r = runs[(n, "corner")]
     print(
-        f"| {n} | {SPEC[n][1]} | {r['test_Pu_kN']:.0f} | {r['Pu_kN']:.0f} | {r['err_pct']:+.1f}% "
-        f"| {r['hand']['Cr_kN']:.0f} | {SPEC[n][6]:.0f} |"
+        f"| {n} | {SPEC[n].t} | {r['test_Pu_kN']:.0f} | {r['Pu_kN']:.0f} | {r['err_pct']:+.1f}% "
+        f"| {r['hand']['Cr_kN']:.0f} | {SPEC[n].pub_thornton_kN:.0f} |"
     )
 for axis in ("corner", "mid"):
     e = np.array([runs[(n, axis)]["err_pct"] for n in NAMES])
@@ -30,7 +30,7 @@ for axis in ("corner", "mid"):
         f"\n{axis}: mean abs error {np.mean(np.abs(e)):.2f}%, within 10%: {int(np.sum(np.abs(e) <= 10))} of 5, "
         f"FE/test mean {np.mean(1 + e / 100):.2f}"
     )
-s16_test = [runs[(n, "corner")]["hand"]["Cr_kN"] / SPEC[n][4] for n in NAMES]
+s16_test = [runs[(n, "corner")]["hand"]["Cr_kN"] / SPEC[n].test_kN for n in NAMES]
 print(f"S16 / test mean {np.mean(s16_test):.2f}, range {min(s16_test):.2f}-{max(s16_test):.2f}")
 
 print("\n## Hand method against published loads (SER 194)\n")
@@ -38,7 +38,9 @@ print("| Specimen | Whitmore yield (kN) | Published | Thornton S16 (kN) | Publis
 print("|---|---|---|---|---|")
 for n in NAMES:
     h = hand_method(build(n))
-    print(f"| {n} | {h['Py_kN']:.0f} | {SPEC[n][5]:.0f} | {h['Cr_kN']:.0f} | {SPEC[n][6]:.0f} |")
+    print(
+        f"| {n} | {h['Py_kN']:.0f} | {SPEC[n].pub_whitmore_kN:.0f} | {h['Cr_kN']:.0f} | {SPEC[n].pub_thornton_kN:.0f} |"
+    )
 
 print("\n## Mesh: planned vs coarse (specimens)\n")
 print("| Specimen | Planned mesh (mm) | Pu (kN) | vs test | Coarse mesh (mm) | Pu (kN) | vs test |")
