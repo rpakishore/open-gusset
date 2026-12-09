@@ -24,7 +24,7 @@ assert "GP1" in NAMES
 SCALE = 25  # out-of-plane magnification
 work = ROOT / "work" / "hero"
 cache = work / "field.npz"
-ref = specimen_runs()[("GP1", "corner")]
+ref = specimen_runs()[("GP1", "mid")]
 
 if not cache.exists():
     if shutil.which(os.environ.get("CCX", "ccx")) is None:

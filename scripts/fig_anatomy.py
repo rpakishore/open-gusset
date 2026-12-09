@@ -57,7 +57,7 @@ def draw(c):
     foot = Polygon(fp, closed=True, facecolor=c["s1"], alpha=0.22, edgecolor="none", zorder=2)
     ax.add_patch(foot)
     foot.set_clip_path(plate)
-    # Brace axis through the plate corner.
+    # Brace axis through the chamfer midpoint.
     a, b = gp.at(-30, 0), gp.at(640, 0)
     ax.plot([a[0], b[0]], [a[1], b[1]], color=c["s1"], linewidth=1.3, linestyle=(0, (12, 4, 2, 4)), zorder=4)
     tip = gp.at(640, 0)

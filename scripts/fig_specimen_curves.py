@@ -1,13 +1,13 @@
 """docs/media/specimen-curves.png: FE load-shortening curves of the 5 Alberta specimens.
 
-Data: data/specimens/coarse-mesh-both-axes.jsonl (corner brace axis). The test peak is a
+Data: data/specimens/coarse-mesh-both-axes.jsonl (brace axis through the chamfer midpoint). The test peak is a
 horizontal line: the tests measured a different displacement, so only the peak compares.
 """
 
 import matplotlib.pyplot as plt
 from _common import NAMES, SPEC, both, specimen_runs, style, title
 
-runs = {n: specimen_runs()[(n, "corner")] for n in NAMES}
+runs = {n: specimen_runs()[(n, "mid")] for n in NAMES}
 
 
 def draw(c):
