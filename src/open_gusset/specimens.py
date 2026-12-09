@@ -183,7 +183,9 @@ def build(name: str, mesh: float | None = None, axis: str = "primary") -> G.Guss
     )
 
 
-def run_one(name: str, axis: str = "primary", coarse: bool = True, amp_ratio: float = 100.0) -> dict:
+def run_one(
+    name: str, axis: str = "primary", coarse: bool = True, amp_ratio: float = 100.0, brace_rot: str = "fixed"
+) -> dict:
     """Elastic buckling plus the nonlinear run, with the protocol's settings.
 
     A run whose load is still rising at the end of the default shortening (4 Fy Lavg / E, at
@@ -191,6 +193,7 @@ def run_one(name: str, axis: str = "primary", coarse: bool = True, amp_ratio: fl
     """
     sp = SPEC[name]
     gp = build(name, axis=axis)
+    gp.brace_rot = brace_rot  # "free" only in sensitivity runs
     if coarse:
         gp.mesh *= G.COARSE
     hm = hand_method(gp)
@@ -206,6 +209,7 @@ def run_one(name: str, axis: str = "primary", coarse: bool = True, amp_ratio: fl
         axis=PRIMARY_AXIS if axis == "primary" else axis,
         series=sp.series,
         brace=sp.brace,
+        brace_rot=brace_rot,
         theta=gp.theta,
         t=sp.t,
         test_Pu_kN=sp.test_kN,
@@ -236,11 +240,14 @@ def main() -> None:
         choices=["primary", "corner", "mid", "protocol"],
         help="protocol: every axis the protocol runs for that test",
     )
+    p.add_argument("--brace-rot", default="fixed", choices=["fixed", "free"], help="free: sensitivity only")
     p.add_argument("--workers", type=int, default=1, help="models run at once, one core each")
     p.add_argument("--out", default="specimens.jsonl")
     a = p.parse_args()
     jobs = [
-        (n, ax, a.coarse, a.amp_ratio) for n in a.names for ax in (SPEC[n].axes if a.axis == "protocol" else [a.axis])
+        (n, ax, a.coarse, a.amp_ratio, a.brace_rot)
+        for n in a.names
+        for ax in (SPEC[n].axes if a.axis == "protocol" else [a.axis])
     ]
     with ProcessPoolExecutor(a.workers) as ex:
         for r in ex.map(_job, jobs):

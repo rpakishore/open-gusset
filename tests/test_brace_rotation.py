@@ -16,12 +16,14 @@ def _inp(tmp_path, kind, rot):
     return (tmp_path / f"{kind}-{rot}.inp").read_text()
 
 
-def test_nonlinear_free_rotation_ties_w_to_a_tilt(tmp_path):
+def test_nonlinear_free_rotation_ties_w_to_a_line(tmp_path):
     fixed, free = _inp(tmp_path, "nonlinear", "fixed"), _inp(tmp_path, "nonlinear", "free")
-    assert "NTILT" not in fixed and "NTILT" in free
-    # Each footprint node: two 2-term ties in plane, one 3-term tie out of plane.
-    assert free.count("\n3\n") == fixed.count("\n2\n") // 3
-    assert fixed.count("\n2\n") == free.count("\n2\n") * 3 // 2
+    n_fixed = fixed.count("\n2\n")  # three 2-term ties per footprint node except the master
+    nodes = n_fixed // 3
+    # Free: in-plane ties unchanged; out of plane, every node but the master and the tilt node
+    # follows the line through them (3 terms, or 2 where it sits level with one of them).
+    assert free.count("\n3\n") + (free.count("\n2\n") - 2 * nodes) == nodes - 1
+    assert free.count("\n3\n") > 0.8 * nodes
 
 
 def test_elastic_free_rotation_frees_one_rotation(tmp_path):
