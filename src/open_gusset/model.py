@@ -56,6 +56,7 @@ class Gusset:
     patch_n: float  # rigid patch half width
     frame: str = "clamped"  # frame edges: clamped | pinned
     brace: str = "sway"  # brace end: sway (free out of plane) | nonsway
+    brace_rot: str = "fixed"  # brace end rotation out of plane: fixed | free (a pinned brace end, sensitivity only)
     fy: float = 350.0
     e: float = E_STEEL
     mesh: float = 20.0  # target element size
@@ -320,15 +321,34 @@ def write_inp(
     if kind == "elastic":
         out += [f"*RIGID BODY,NSET=NPATCH,REF NODE={ref},ROT NODE={rot}"]
         out += ["*TRANSFORM, NSET=NREF, TYPE=R", f"{u[0]:.9f}, {u[1]:.9f}, 0.0, {v[0]:.9f}, {v[1]:.9f}, 0.0"]
-        out += ["*BOUNDARY", f"{ref}, 2, 2", f"{rot}, 1, 3"]
+        if gp.brace_rot == "free":
+            # Rotation node in the same local axes; free rotation about local 2 (in plane,
+            # across the brace axis): the footprint can tilt out of plane like a hinge.
+            out += ["*TRANSFORM, NSET=NROT, TYPE=R", f"{u[0]:.9f}, {u[1]:.9f}, 0.0, {v[0]:.9f}, {v[1]:.9f}, 0.0"]
+            out += ["*BOUNDARY", f"{ref}, 2, 2", f"{rot}, 1, 1", f"{rot}, 3, 3"]
+        else:
+            out += ["*BOUNDARY", f"{ref}, 2, 2", f"{rot}, 1, 3"]
         if gp.brace == "nonsway":
             out += [f"{ref}, 3, 3"]
         out += ["*STEP", "*BUCKLE", "3", "*CLOAD", f"{ref}, 1, -1000.0", "*NODE PRINT, NSET=NALL", "U", "*END STEP"]
     elif kind == "nonlinear":
         eq = ["*EQUATION"]
+        pos = {int(t): i for i, t in enumerate(tags)}
+        s_m = float((xyz[pos[master], :2] - np.asarray(gp.wp)) @ u)
         for nid in patch[1:]:
-            for d in (1, 2, 3):
+            for d in (1, 2):
                 eq += ["2", f"{int(nid)}, {d}, 1.0, {master}, {d}, -1.0"]
+            if gp.brace_rot == "free":
+                # w_i = w_m + theta (s_i - s_m): DOF 3 of an otherwise unused node carries theta,
+                # the out-of-plane tilt of the footprint about the in-plane axis across the brace.
+                ds = float((xyz[pos[int(nid)], :2] - np.asarray(gp.wp)) @ u) - s_m
+                eq += ["3", f"{int(nid)}, 3, 1.0, {master}, 3, -1.0, {ref}, 3, {-ds:.6f}"]
+            else:
+                eq += ["2", f"{int(nid)}, 3, 1.0, {master}, 3, -1.0"]
+        if gp.brace_rot == "free":
+            out.insert(
+                out.index("*ELEMENT, TYPE=S8R, ELSET=EPLATE"), f"*NODE, NSET=NTILT\n{ref}, {c[0]:.6f}, {c[1]:.6f}, 0.0"
+            )
         out += eq
         if gp.brace == "nonsway":
             out += ["*BOUNDARY", f"{master}, 3, 3"]
