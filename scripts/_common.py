@@ -1,0 +1,118 @@
+"""Shared data loaders and chart styling for the figure scripts.
+
+Every chart is drawn twice, once per GitHub theme: docs/media/<name>.png (light) and
+docs/media/<name>-dark.png (dark). The docs pick one with a <picture> element.
+Palette: three categorical slots (blue, orange, aqua), checked for colour-vision
+deficiency separation and contrast on both GitHub surfaces.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from open_gusset.hand import hand_method
+from open_gusset.specimens import SPEC, build
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+MEDIA = ROOT / "docs" / "media"
+
+THEMES = {
+    "light": {
+        "surface": "#ffffff",
+        "text": "#1f2328",
+        "muted": "#59636e",
+        "grid": "#e6e8eb",
+        "band": "#eef1f4",
+        "s1": "#257de0",
+        "s2": "#f47230",
+        "s3": "#00b894",
+    },
+    "dark": {
+        "surface": "#0d1117",
+        "text": "#e6edf3",
+        "muted": "#9198a1",
+        "grid": "#262c36",
+        "band": "#1a2029",
+        "s1": "#338ced",
+        "s2": "#e76624",
+        "s3": "#00a888",
+    },
+}
+
+
+def rows(path: str) -> list[dict]:
+    return [json.loads(x) for x in (DATA / path).read_text().splitlines() if x.strip()]
+
+
+def summary() -> dict:
+    return json.loads((DATA / "runs" / "summary.json").read_text())
+
+
+def specimen_runs() -> dict[tuple[str, str], dict]:
+    """Coarse-mesh specimen runs keyed by (name, axis).
+
+    The file does not record the axis; each row's hand-method result (stored with the run)
+    identifies it, since the Thornton lengths differ between the two axis positions.
+    """
+    out = {}
+    for r in rows("specimens/coarse-mesh-both-axes.jsonl"):
+        hits = [
+            a
+            for a in ("corner", "mid")
+            if abs(hand_method(build(r["name"], axis=a))["Cr_kN"] - r["hand"]["Cr_kN"]) < 1e-6
+        ]
+        assert len(hits) == 1 and (r["name"], hits[0]) not in out, (r["name"], hits)
+        out[(r["name"], hits[0])] = r
+    assert len(out) == 10, "expected one run per specimen and axis"
+    return out
+
+
+NAMES = list(SPEC)
+
+
+def style(ax, c: dict) -> None:
+    ax.set_facecolor(c["surface"])
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(c["grid"])
+    ax.tick_params(colors=c["muted"], labelsize=10, length=0, pad=6)
+    ax.grid(True, color=c["grid"], linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.xaxis.label.set_color(c["muted"])
+    ax.yaxis.label.set_color(c["muted"])
+    ax.title.set_color(c["text"])
+
+
+def figure(c: dict, *args, **kw):
+    fig, ax = plt.subplots(*args, **kw)
+    fig.patch.set_facecolor(c["surface"])
+    return fig, ax
+
+
+def title(fig, c: dict, text: str, sub: str | None = None) -> None:
+    fig.text(0.015, 0.975, text, ha="left", va="top", fontsize=14, fontweight="bold", color=c["text"])
+    if sub:
+        fig.text(0.015, 0.925, sub, ha="left", va="top", fontsize=10.5, color=c["muted"])
+
+
+def save(fig, name: str, theme: str) -> Path:
+    MEDIA.mkdir(parents=True, exist_ok=True)
+    path = MEDIA / (f"{name}.png" if theme == "light" else f"{name}-{theme}.png")
+    fig.savefig(path, dpi=150, facecolor=fig.get_facecolor())
+    plt.close(fig)
+    print("wrote", path.relative_to(ROOT))
+    return path
+
+
+def both(draw, name: str) -> None:
+    """Call draw(c) -> fig for each theme and save it."""
+    for theme, c in THEMES.items():
+        save(draw(c), name, theme)
