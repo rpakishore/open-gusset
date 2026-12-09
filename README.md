@@ -46,6 +46,19 @@ The model is good on Yam and Cheng's plates, with 13.4% mean absolute error on a
 
 "Synthetic plates" are generated plates spread over a range of sizes, thicknesses and angles. See [method](docs/method.md).
 
+## Where not to trust it
+
+> [!WARNING]
+> Research code. Do not use it for design.
+
+| Situation | What happens |
+|---|---|
+| Slender plates with a flexible splice or brace end (Hu's tests) | The FE overpredicts capacity by up to 157%. This is the unsafe direction. |
+| Same plates, hand method | It reaches 1.00 to 2.07 times the test load on three of Hu's tests, also unsafe |
+| Yam and Cheng's compact plates | The FE is within 15% on 10 of 14 tests. The hand method is conservative on all 14. |
+
+The model treats the brace footprint as rigid. Where the real splice rotates, slips or yields, the model is stiffer and stronger than the test. See [validation](docs/validation.md).
+
 ## The plate
 
 <picture>
