@@ -33,7 +33,7 @@ import dataclasses
 import json
 import math
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 
@@ -200,7 +200,7 @@ def run_one(
     t0 = time.perf_counter()
     amp = hm["Lavg"] / amp_ratio
     r = G.analyse(gp, nonlinear=True, amp=amp)
-    if r.get("Pu_at_end"):
+    if r.get("Pu_at_end") and r.get("nl_ok"):
         first = {k: r.get(k) for k in ("Pu_kN", "disp_mm", "nl_cpu_s", "nl_ok")}
         r = G.analyse(gp, nonlinear=True, amp=amp, disp=EXTEND * r["disp_mm"])
         r["first_run"] = first
@@ -250,7 +250,8 @@ def main() -> None:
         for ax in (SPEC[n].axes if a.axis == "protocol" else [a.axis])
     ]
     with ProcessPoolExecutor(a.workers) as ex:
-        for r in ex.map(_job, jobs):
+        for fut in as_completed([ex.submit(_job, j) for j in jobs]):
+            r = fut.result()
             with open(a.out, "a") as f:
                 f.write(json.dumps(r) + "\n")
             hm = r["hand"]

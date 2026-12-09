@@ -271,6 +271,8 @@ def write_inp(
     layers: int = 4,
     inc: int = 300,
 ) -> dict:
+    if gp.brace_rot not in ("fixed", "free"):
+        raise ValueError(f"brace_rot must be 'fixed' or 'free', not {gp.brace_rot!r}")
     tags, xyz, conn, patch, frame = mesh(gp)
     if imperfection is not None:
         pos = {int(t): i for i, t in enumerate(tags)}
@@ -281,6 +283,10 @@ def write_inp(
     ref = int(tags.max()) + 1
     rot = ref + 1
     c = gp.at((gp.patch_s[0] + gp.patch_s[1]) / 2, 0.0)
+    if gp.brace_rot == "free":
+        # A pinned brace end hinges where the brace meets the gusset: the chamfer end of the
+        # footprint (SER 207 Fig. 2.2 puts the rotational restraint there).
+        c = gp.at(gp.patch_s[1], 0.0)
     u = gp.u
     v = gp.v
     out = ["*HEADING", f"gusset {gp.name} {kind}", "*NODE, NSET=NALL"]
@@ -295,6 +301,11 @@ def write_inp(
     out += ["*ELEMENT, TYPE=S8R, ELSET=EPLATE"]
     out += [f"{i + 1}, " + ", ".join(str(int(k)) for k in row) for i, row in enumerate(conn)]
     master = int(patch[0])
+    if gp.brace_rot == "free":
+        # The master carries the hinge of a held brace end: a node at the chamfer end.
+        s_all = (xyz[[{int(t): i for i, t in enumerate(tags)}[int(n)] for n in patch], :2] - np.asarray(gp.wp)) @ gp.u
+        if s_all[0] < s_all.max() - 1e-6:
+            master = int(patch[int(np.argmax(s_all))])
     out += [
         "*NSET, NSET=NPATCH",
         *_chunks(patch),
@@ -339,8 +350,9 @@ def write_inp(
         # keeps its own out-of-plane displacement, and every other node follows the line through
         # the master and B: w_i = (1 - lam) w_m + lam w_B. That lets the footprint rotate out of
         # plane about the in-plane axis across the brace, and nothing else.
-        tilt = max(patch[1:], key=lambda n: abs(s_of[int(n)] - s_of[master])) if gp.brace_rot == "free" else None
-        for nid in patch[1:]:
+        others = [int(n) for n in patch if int(n) != master]
+        tilt = max(others, key=lambda n: abs(s_of[n] - s_of[master])) if gp.brace_rot == "free" else None
+        for nid in others:
             for d in (1, 2):
                 eq += ["2", f"{int(nid)}, {d}, 1.0, {master}, {d}, -1.0"]
             if tilt is None:
