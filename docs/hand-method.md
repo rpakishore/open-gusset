@@ -8,9 +8,10 @@
 | Hand-method resistance Cr divided by | Mean | Spread |
 |---|---|---|
 | FE capacity Pu, 50 synthetic plates | 0.63 | coefficient of variation 0.16, range 0.44 to 0.92 |
-| Measured peak load, 5 Alberta tests | 0.63 | range 0.56 to 0.75 |
+| Measured peak load, 14 SER 194 tests | 0.63 | range 0.49 to 0.80 |
+| Measured peak load, all 22 Alberta tests | 0.74 | range 0.32 to 2.07 |
 
-The hand method is on the safe side for every plate here. Its margin ranges from 8% (ratio 0.92) to 56% (ratio 0.44), so it does not track the real capacity closely.
+The hand method is on the safe side for every synthetic plate and every SER 194 test, with margins from 8% to 56% on the synthetic plates. It is not on the safe side for three of Hu's 6.7 mm tests: C1-Free (ratio 2.07), C3-Free (1.21) and C1-Fixed (1.00). The FE model overpredicts those tests too ([validation](validation.md)).
 
 ## The method
 
@@ -31,15 +32,18 @@ L2 or L3 can end on a free edge or a frame edge, whichever the line meets first.
 
 ## Check against SER 194
 
-| Specimen | Whitmore yield (kN) | Published | Cr (kN) | Published Thornton load |
-|---|---|---|---|---|
-| GP1 | 1218 | 1216 | 1157 | 1142 |
-| GP2 | 928 | 930 | 826 | 828 |
-| GP3 | 555 | 555 | 414 | 459 |
-| SP1 | 1852 | 1852 | 1201 | 1228 |
-| SP2 | 1411 | 1416 | 648 | 640 |
+| Test | Whitmore yield (kN) | Published | Cr, chamfer-midpoint axis (kN) | Cr, corner axis (kN) | Published Thornton load |
+|---|---|---|---|---|---|
+| GP1 | 1218 | 1216 | 1175 (+2.9%) | 1157 (+1.3%) | 1142 |
+| GP2 | 928 | 930 | 855 (+3.2%) | 826 (-0.2%) | 828 |
+| GP3 | 555 | 555 | 447 (-2.5%) | 414 (-9.9%) | 459 |
+| SP1 | 1852 | 1852 | 1285 (+4.6%) | 1201 (-2.2%) | 1228 |
+| SP2 | 1411 | 1416 | 718 (+12.2%) | 648 (+1.3%) | 640 |
+| AP1 | 1218 | 1216 | 1181 (+2.9%) | 1175 (+2.4%) | 1147 |
+| AP2 | 928 | 930 | 865 (+3.8%) | 863 (+3.6%) | 833 |
+| AP3 | 555 | 555 | 460 (-1.9%) | 463 (-1.2%) | 469 |
 
-Whitmore loads match within 0.4%. Thornton loads match within 2.2% for four specimens. GP3 comes out 10% low and the cause has not been found.
+Whitmore loads match within 0.4%, and the tests with restraint share these plates and loads. Neither brace axis reproduces every published Thornton load, since the corner axis misses GP3 by 10% and the chamfer-midpoint axis misses SP2 by 12%. The model uses the chamfer-midpoint axis for the reasons in the [protocol](validation-protocol.md).
 
 ## Nonlinear capacity
 

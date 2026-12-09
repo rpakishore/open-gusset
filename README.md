@@ -12,30 +12,34 @@ An open finite element (FE) model of steel gusset plates in compression, checked
 ## What it does
 
 - Builds a parametric gusset plate, meshes it in Gmsh and solves it in CalculiX. Each plate gets an elastic buckling run, then a nonlinear run that starts from the buckled shape.
-- Reproduces five gusset plate tests from the University of Alberta with no tuning.
+- Checks itself against 22 gusset plate tests from two University of Alberta test programmes, with every setting fixed before the runs.
 - Runs the usual hand method on every plate (Whitmore section, Thornton strip, CSA S16 column curve) and trains a small surrogate model on the elastic buckling load.
 
 ## Results
 
-The five tests are from Yam and Cheng, Structural Engineering Report 194 (SER 194), University of Alberta, 1993. GP plates are 500 x 400 mm and SP plates 850 x 700 mm.
+The 22 tests come from Yam and Cheng, Structural Engineering Report 194 (SER 194, 1993), and from S.Z. Hu's thesis (1987), both University of Alberta. The [protocol](docs/validation-protocol.md) fixed how each test is modelled before any new test ran.
 
-| Specimen | t (mm) | Test peak load (kN) | FE peak load Pu (kN) | FE vs test | Hand method (kN) |
+| Tests | Plates | Count | FE mean absolute error | FE within 10% | Hand method / test |
 |---|---|---|---|---|---|
-| **GP1** | 13.3 | 1956 | 1888 | **-3.5%** | 1157 |
-| GP2 | 9.8 | 1356 | 1344 | -0.9% | 826 |
-| GP3 | 6.5 | 742 | 649 | -12.6% | 414 |
-| SP1 | 13.3 | 1606 | 1690 | +5.3% | 1201 |
-| SP2 | 9.8 | 1010 | 994 | -1.6% | 648 |
+| SER 194 GP, 45 deg brace | 500 x 400, 6.5 to 13.3 mm | 6 | 5.9% | 5 | 0.59 |
+| SER 194 SP, 45 deg brace | 850 x 700, 9.8 and 13.3 mm | 4 | 19.9% | 1 | 0.68 |
+| SER 194 AP, 30 deg brace | 500 x 400, 6.5 to 13.3 mm | 3 | 20.7% | 0 | 0.68 |
+| SER 194 MP3B | 500 x 400, 6.5 mm | 1 | 10.6% | 0 | 0.54 |
+| Hu, thin plates | 850 x 550 and 850 x 700, 3.11 and 6.7 mm | 8 | 74.7% | 1 | 0.93 |
+| **All** | | **22** | **35.7%** | **7** | 0.74 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/validation-dark.png">
-  <img alt="Predicted vs measured capacity: FE points near the diagonal, hand-method points well below" src="docs/media/validation.png" width="520">
+  <img alt="Predicted vs measured capacity for 22 tests: SER 194 FE points near the diagonal, Hu FE points well above it, hand-method points mostly below" src="docs/media/validation.png" width="520">
 </picture>
+
+The model is good on Yam and Cheng's plates, with 13.4% mean absolute error on all 14 and 5.9% on the GP plates. It fails on Hu's tests, where it overpredicts by 6% to 157%. Hu traced the same gap in his own FE to rotation, slip and yielding at the splice plates, which this model treats as rigid ([validation](docs/validation.md)).
 
 | Measure | Value |
 |---|---|
-| FE mean absolute error, 5 tests | 4.8% (4 of 5 within 10%) |
-| Hand method / test load | 0.63 on average |
+| FE mean absolute error, 22 tests | 35.7% (7 within 10%, 11 within 15%) |
+| FE mean absolute error, 14 SER 194 tests | 13.4% (6 within 10%, 10 within 15%) |
+| Hand method / test load | 0.74 on average, 0.63 on SER 194, 1.00 or more for three of Hu's tests |
 | Hand method / FE capacity, 50 synthetic plates | 0.63 on average (coefficient of variation 0.16) |
 | Surrogate error on elastic buckling load Pcr, 50 plates not used in training | 2.89% (hand method: 69.8%) |
 | CPU time per nonlinear model, coarse mesh, one core of an Intel i7-12700 | 1.3 to 3.4 min, median 2.2 (6 plates timed) |
@@ -62,17 +66,18 @@ uv run python -m open_gusset.specimens GP1 --coarse    # about 2 minutes on one 
 `--coarse` uses the 16 mm mesh behind the results above. The first line of output:
 
 ```
-GP1: FE Pu 1888 kN vs test 1956 (-3.5%), Pcr 11546, S16/Thornton 1157 (pub 1142), ...
+GP1 (mid): FE Pu 2037 kN vs test 1956 (+4.2%), Pcr 17201, S16/Thornton 1175 (pub 1142.0), ...
 ```
 
-Pcr is the elastic buckling load in kN, and "pub" is the hand-method value published in SER 194. Run the tests with `uv run pytest`; tests that need `ccx` skip when it is not installed, and tests that need Gmsh skip when `import gmsh` fails.
+"mid" is the brace axis through the chamfer midpoint. Pcr is the elastic buckling load in kN, and "pub" is the hand-method value published in SER 194. Run the tests with `uv run pytest`; tests that need `ccx` skip when it is not installed, and tests that need Gmsh skip when `import gmsh` fails.
 
 ## Docs
 
 | Page | What is in it |
 |---|---|
 | [How the model works](docs/method.md) | Geometry, mesh, boundary conditions, the two analyses, the synthetic plates |
-| [Validation](docs/validation.md) | The five tests, load-shortening curves, where the brace axis runs, sensitivity |
+| [Validation](docs/validation.md) | The 22 tests, errors by regime, where the model fails, where the brace axis runs |
+| [Validation protocol](docs/validation-protocol.md) | How each test is modelled and scored, fixed before the runs |
 | [Hand method vs FE](docs/hand-method.md) | Whitmore, Thornton and CSA S16 against FE and tests |
 | [Surrogate demo](docs/surrogate.md) | A small neural network that predicts the elastic buckling load |
 | [CalculiX notes](docs/calculix-notes.md) | Keywords that misbehaved, how the model avoids them, and a no-root install |
@@ -92,7 +97,9 @@ Pcr is the elastic buckling load in kN, and "pub" is the hand-method value publi
 > [!CAUTION]
 > Research code. Not for design.
 
-- SER 194 does not say where the brace axis runs, so the model infers it. A different choice moves single specimens by up to 11 percentage points.
+- The model overpredicts Hu's thin-plate tests by 6% to 157%. Do not trust it where the splice or brace can rotate or slip.
+- SER 194 does not draw the brace axis. The model follows Hu's drawing and Yam and Cheng's own FE mesh; the other candidate axis moves single SER 194 tests by up to 16 percentage points.
+- Six tests (SP1R, SP2R and Hu's four Fixed tests) were second tests on plates already buckled once. The model reads them 6% to 101% high.
 - 15 of the 50 synthetic plates end on a yield plateau rather than a peak, so their capacity is a lower bound.
 - The surrogate predicts elastic buckling only, on a narrow family of plates.
 
@@ -100,4 +107,4 @@ Pcr is the elastic buckling load in kN, and "pub" is the hand-method value publi
 
 Code: [MIT](LICENSE). Data in `data/`: [CC BY 4.0](data/LICENSE).
 
-To cite this work, use [CITATION.cff](CITATION.cff) or the DOI [10.5281/zenodo.25019868](https://doi.org/10.5281/zenodo.25019868), which always points at the latest version. Also cite the tests: Yam, M.C.H. and Cheng, J.J.R. (1993), *Experimental Investigation of the Compressive Behavior of Gusset Plate Connections*, Structural Engineering Report No. 194, University of Alberta.
+To cite this work, use [CITATION.cff](CITATION.cff) or the DOI [10.5281/zenodo.25019868](https://doi.org/10.5281/zenodo.25019868), which always points at the latest version. Also cite the tests: Yam, M.C.H. and Cheng, J.J.R. (1993), *Experimental Investigation of the Compressive Behavior of Gusset Plate Connections*, Structural Engineering Report No. 194, University of Alberta; and Hu, S.Z. (1987), *Compressive Behavior of Gusset Plate Connections*, MSc thesis, University of Alberta.

@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+- Validation widened from 5 to 22 tests: the SER 194 tests with restraint, the 30 deg AP tests and MP3B, and Hu's (1987) eight thin-plate tests. A protocol fixed how each test is modelled and scored before any new run.
+- The brace axis of the test specimens now runs through the chamfer midpoint, as Hu's drawings and Yam and Cheng's own FE mesh show. The corner axis stays as a sensitivity run.
+- New results: 13.4% mean absolute error on the 14 SER 194 tests, 74.7% on Hu's 8 tests, 35.7% overall. The model overpredicts Hu's tests by 6% to 157%.
+- Pinned brace end (`brace_rot="free"`) as a sensitivity option.
+- Specimen outlines are one parametric chamfered rectangle; tests check them against the published Whitmore loads, Dowswell's Thornton lengths and the drawn bolt end distances.
+- New figure: FE error by regime.
+
 ## [0.1.0] - 2026-12-09
 
 First public release.
